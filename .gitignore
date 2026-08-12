@@ -1,0 +1,3 @@
+/mouse-debounce
+*.o
+__pycache__/
