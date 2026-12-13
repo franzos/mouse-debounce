@@ -11,8 +11,9 @@
 #include <sys/time.h>
 #include <unistd.h>
 
-#define FIRST_BUTTON_CODE BTN_LEFT /* 0x110 */
-#define BUTTON_SLOT_COUNT 8        /* BTN_LEFT .. BTN_TASK */
+/* --buttons takes any EV_KEY code; the default is still BTN_LEFT. */
+#define FIRST_BUTTON_CODE 0
+#define BUTTON_SLOT_COUNT (KEY_MAX + 1)
 
 struct buttonState {
     int isDebounced;
@@ -34,7 +35,7 @@ static int64_t nowInMicroseconds(void) {
 }
 
 static struct buttonState *stateForCode(uint16_t code) {
-    if (code < FIRST_BUTTON_CODE || code >= FIRST_BUTTON_CODE + BUTTON_SLOT_COUNT)
+    if ((unsigned)code - FIRST_BUTTON_CODE >= BUTTON_SLOT_COUNT)
         return NULL;
     struct buttonState *state = &buttonStates[code - FIRST_BUTTON_CODE];
     return state->isDebounced ? state : NULL;
