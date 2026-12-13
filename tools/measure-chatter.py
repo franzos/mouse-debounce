@@ -18,7 +18,15 @@ import sys
 EVENT_FORMAT = "llHHi"
 EVENT_SIZE = struct.calcsize(EVENT_FORMAT)
 EV_KEY = 0x01
-BUTTONS = {272: "LEFT", 273: "RIGHT", 274: "MIDDLE", 275: "SIDE", 276: "EXTRA"}
+# Mouse buttons, plus the keypad keys a mouse emits when its side buttons are
+# remapped to them in onboard memory (KEY_KP4 is 75, KEY_KP3 is 81).
+BUTTONS = {
+    272: "LEFT",
+    273: "RIGHT",
+    274: "MIDDLE",
+    275: "SIDE",
+    276: "EXTRA",
+}
 SUSPICIOUS_MS = 80.0
 
 
